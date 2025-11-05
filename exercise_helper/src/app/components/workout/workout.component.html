@@ -1,0 +1,56 @@
+<div>
+<h2>Training History</h2>
+
+@if (workouts.length === 0) {
+<div>
+<p>No workouts recorded yet.</p>
+</div>
+} @else {
+<div>
+<!-- Loop through all workouts -->
+@for (workout of workouts; track workout.id) {
+<div style="border: 1px solid #ccc; margin-bottom: 15px; padding: 10px;">
+  <!-- Header Section -->
+      <div>
+        <h3>{{ workout.name }}</h3>
+        <span>
+          Date: {{ workout.date | date: 'mediumDate' }}
+          |
+          Duration: {{ workout.duration_minutes }} min
+        </span>
+      </div>
+
+      <!-- Exercises Performed List -->
+      <h4>Breakdown:</h4>
+
+      <ul>
+        @for (performance of workout.exercises_performed; track performance.exercise.id) {
+          <li>
+            <div>
+              <strong>{{ performance.exercise.name }}</strong>
+            </div>
+            <div>
+              <span>{{ performance.sets }} sets of {{ performance.reps }} reps</span>
+              @if (performance.weight) {
+                <!-- Use &#64; to escape the @ symbol -->
+                <span>&#64; {{ performance.weight }} lbs</span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  } <!-- End of @for (workout of workouts) -->
+</div>
+} <!-- End of @else -->
+
+</div> <!-- End of main container -->
+
+<div>
+  <form #x="ngForm" (ngSubmit)="createWorkout(x.value)">
+    <label for="workoutName">New Workout Name:</label>
+    <input type="text" id="workoutName" placeholder="Workout Name" #workoutNameInput />
+    <button type="submit">Create New Workout</button>
+</form>
+
+</div>
